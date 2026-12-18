@@ -36,12 +36,7 @@ jobs:
             -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass android123 -keypass android123 \
             -dname "CN=Guercif Link, OU=Dev, O=Aziz Store, L=Guercif, S=Oriental, C=MA"
-          cat << 'KEYS' > ./keystore.properties
-storePassword=android123
-keyPassword=android123
-keyAlias=release
-storeFile=release.jks
-KEYS
+          printf "storePassword=android123\nkeyPassword=android123\nkeyAlias=release\nstoreFile=release.jks\n" > ./keystore.properties
 
       - name: Build Debug APK (arm64-v8a)
         run: |
