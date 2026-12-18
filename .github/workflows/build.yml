@@ -28,10 +28,20 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Configure SDK & permissions
+      - name: Configure SDK, permissions & signing keystore
         run: |
           chmod +x ./gradlew
           echo "sdk.dir=${ANDROID_HOME:-/usr/local/lib/android/sdk}" > ./local.properties
+          keytool -genkeypair -v -keystore app/release.jks -alias release \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass android123 -keypass android123 \
+            -dname "CN=Guercif Link, OU=Dev, O=Aziz Store, L=Guercif, S=Oriental, C=MA"
+          cat << 'KEYS' > ./keystore.properties
+storePassword=android123
+keyPassword=android123
+keyAlias=release
+storeFile=release.jks
+KEYS
 
       - name: Build Debug APK (arm64-v8a)
         run: |
