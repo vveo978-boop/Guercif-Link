@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="accessibility_service_label">التحكم عن بُعد في PlainApp</string>
-    <string name="accessibility_service_description">يستخدم PlainApp خدمة إمكانية الوصول هذه لتمكين التحكم عن بُعد أثناء مشاركة الشاشة. وتنفذ الخدمة أحداث اللمس (النقر والسحب والتمرير) وإجراءات التنقل (رجوع والرئيسية والتطبيقات الأخيرة) المرسلة من واجهة الويب.</string>
+    <string name="accessibility_service_label">التحكم عن بُعد في Guercif Link</string>
+    <string name="accessibility_service_description">يستخدم Guercif Link خدمة إمكانية الوصول هذه لتمكين التحكم عن بُعد أثناء مشاركة الشاشة. وتنفذ الخدمة أحداث اللمس (النقر والسحب والتمرير) وإجراءات التنقل (رجوع والرئيسية والتطبيقات الأخيرة) المرسلة من واجهة الويب.</string>
     <string name="shortcut_notes">الملاحظات</string>
     <string name="shortcut_docs">المستندات</string>
     <string name="shortcut_feeds">الخلاصات</string>
