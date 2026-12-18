@@ -17,10 +17,13 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
-      - name: Set up Rust (aarch64-linux-android)
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-linux-android
+      - name: Install clean Rust toolchain
+        run: |
+          rustup toolchain uninstall stable || true
+          rustup toolchain install stable --profile minimal --force
+          rustup default stable
+          rustup target add aarch64-linux-android
+          rustc -vV
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -34,14 +37,6 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew assembleGithubDebug -PabiFilters=arm64-v8a --no-daemon 2>&1 | tee build.log
-
-      - name: Show Error Summary (if failed)
-        if: failure()
-        run: |
-          echo "### Build Error Summary:" >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          grep -n -C 5 -E "FAILURE:|What went wrong|Caused by:|Execution failed|^e: " build.log | tail -n 60 >> "$GITHUB_STEP_SUMMARY" || tail -n 60 build.log >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload APK
         if: success()
